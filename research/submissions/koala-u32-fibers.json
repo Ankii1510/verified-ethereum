@@ -1,0 +1,45 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "KoalaBear u32 wire decoding: exact rejected fibers and sharp prefix injectivity threshold",
+  "claim": "For a canonical KoalaBear residue x, a modulo decoder on unsigned four-byte words accepts exactly one extra spelling x+p and, precisely when x < 33554430, a second extra spelling x+2p. A strict decoder rejects exactly these extras within each fiber. We characterize strict acceptance by fixed points and prove reduction is injective on [0,b) exactly for b at most p.",
+  "novelty": "The prior little-endian roundtrip handles canonical inputs. Here we classify the entire complement for every residue, including the sharp last third-representative boundary. This supplies negative test vectors for parser conformance. The modular arithmetic itself is standard.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/blob/research/research/submissions/wire-le-encoding-nonmalleability.json",
+      "relationship": "Provides the canonical limb parameter and four-byte context. The present standalone arithmetic proof treats the rejected words."
+    }
+  ],
+  "research_direction": "leanVM proof wire canonical limb decoding and negative test oracle",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/verified-ethereum/blob/research/research/submissions/wire-le-encoding-nonmalleability.json",
+        "title": "Verified Ethereum little-endian wire nonmalleability submission",
+        "authors": [
+          "Verified Ethereum contributors"
+        ],
+        "relationship": "Source of the KoalaBear modulus and width. No code or lemmas copied.",
+        "priority_evidence": "Existing research branch record reviewed before this submission."
+      }
+    ],
+    "discovery_basis": "Compared research branch wire and alias submissions and open PR titles. This is a source-inspired formalization of standard modular arithmetic, not a priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/koala-u32-fibers.json",
+    "reproduce": "Run pnp check research/submissions/koala-u32-fibers.json --lean with the pinned verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x344750ed981f2fbf6224cb3ba950374a4a5fb9cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex developed the arithmetic model, proofs and boundary characterization with authorization from the account owner."
+  },
+  "limitations": "Starts after decoding unsigned words, without importing the byte parser. A hypothetical modulo decoder is compared to strict rejection. No claim that deployed software accepts aliases or that full proof serialization is verified."
+}
