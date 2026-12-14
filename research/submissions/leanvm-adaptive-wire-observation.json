@@ -1,0 +1,45 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "What can an adaptive leanVM transcript reader see with bounded front and back reads?",
+  "claim": "Fix two read budgets. Split each proof into a prefix and suffix of those sizes and an arbitrary middle. Every adaptive Boolean observer built from leanVM takeBytes and takeBytesBack with those budgets gives the same answer on both proofs exactly when the prefixes match, the suffixes match and the middles have equal length. A stop may test the length left. This captures the final empty-buffer check.",
+  "novelty": "A fixed read schedule cannot express a parser that chooses its next end and width from the last chunk. Here each possible chunk selects its own continuation. Induction follows the shared chunk down the same branch. Three explicit tests give the converse, so equality of the two edges and the length is also necessary.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/blob/research/research/submissions/wire-front-back-shuffle.json",
+      "relationship": "The shuffle theorem rearranges fixed chunk schedules and returns the unread middle. Here we characterize observational equivalence for data-dependent continuations that cannot inspect unread bytes."
+    }
+  ],
+  "research_direction": "leanVM verifier transcript semantics",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Transcript.lean#L211-L235",
+        "title": "Statement.Verifier.Transcript",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Imports both byte readers directly. The budget-indexed observer and equivalence proof are new code.",
+        "priority_evidence": "Pinned revision b813e679."
+      }
+    ],
+    "discovery_basis": "Compared the fixed-schedule shuffle theorem with the two readers and searched public PR titles for adaptive transcript results. No claim of priority beyond this comparison."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-adaptive-wire-observation.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-adaptive-wire-observation.json --lean in the pinned environment."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x344750ed981f2fbf6224cb3ba950374a4a5fb9cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex designed the observer, wrote the proof and prepared this submission for the account owner."
+  },
+  "limitations": "Applies when both budgets fit without overlap. The observer sees chunks and may test residual length. It models the byte interface only. It does not establish that a full runProof execution respects given budgets or prove cryptographic soundness."
+}
